@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginPage">
+    <form id="login" class="card">
+      <div class="logo">IMS</div>
+      <h1>Inventory System</h1>
+      <p class="muted">Sign in to manage your stock</p>
+      <label>Username<input name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Login</button>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <strong class="brand">Inventory System</strong>
+      <nav>
+        <button data-tab="dashboard">Dashboard</button>
+        <button data-tab="products">Products</button>
+        <button data-tab="orders">Orders</button>
+        <button data-tab="demo" class="admin">Demo</button>
+      </nav>
+      <span class="userbox"><span id="who"></span><button id="logout" class="ghost">Logout</button></span>
+    </header>
+
+    <main>
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div id="stats" class="grid"></div>
+        <div class="admin">
+          <div class="card"><h3>Stock value by category</h3><div id="stockReport" class="scroll"></div></div>
+          <div class="card"><h3>Top selling products</h3><div id="topReport" class="scroll"></div></div>
+        </div>
+      </section>
+
+      <section id="products">
+        <h2>Products</h2>
+        <form id="filters" class="card row">
+          <input name="search" placeholder="Search by name..." maxlength="50">
+          <select name="category"><option value="">All categories</option></select>
+          <select name="sort">
+            <option value="">Default order</option><option value="name">Name</option>
+            <option value="price">Price</option><option value="quantity">Quantity</option>
+          </select>
+          <select name="dir"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+          <label class="check"><input type="checkbox" name="low" value="1"> Low stock only</label>
+          <button type="reset" class="ghost dark">Clear</button>
+        </form>
+
+        <details class="card admin">
+          <summary>+ Add new product</summary>
+          <form id="addForm" class="fields">
+            <label>Name<input name="name" required minlength="2"></label>
+            <label>SKU<input name="sku" required></label>
+            <label>Category<input name="category" list="categoryList" placeholder="Select category" autocomplete="off" required></label>
+            <label>Supplier<input name="supplier" required></label>
+            <label>Price (Rs)<input name="price" type="number" min="0" step="any" required></label>
+            <label>Quantity<input name="quantity" type="number" min="0" step="1" required></label>
+            <button>Add product</button>
+          </form>
+          <datalist id="categoryList"></datalist>
+        </details>
+
+        <div class="layout">
+          <div>
+            <div class="card scroll" id="productTable"></div>
+            <div class="row pager">
+              <button id="prev">Previous</button><span id="pageInfo" class="muted"></span><button id="next">Next</button>
+            </div>
+          </div>
+          <aside class="card user">
+            <h3>Cart</h3>
+            <div id="cart"></div>
+            <button id="order">Place order</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="orders"><h2>Recent orders</h2><div id="orderTable" class="card scroll"></div></section>
+
+      <section id="demo">
+        <h2>Database feature demos</h2>
+        <div class="grid">
+          <button class="demo" data-demo="validation"><b>1. Validation</b><span>Invalid product is rejected by $jsonSchema</span></button>
+          <button class="demo" data-demo="explain"><b>2. Explain / Index</b><span>Same query before and after an index</span></button>
+          <button class="demo" data-demo="concurrency"><b>3. Concurrency</b><span>Two buyers, only one last item</span></button>
+          <button class="demo" data-demo="rollback"><b>4. Rollback</b><span>Failed order leaves stock unchanged</span></button>
+        </div>
+        <pre id="demoOutput">Click a demo to run it.</pre>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="editDialog">
+    <form id="editForm" class="fields">
+      <h3 id="editName"></h3>
+      <label>Price (Rs)<input name="price" type="number" min="0" step="any" required></label>
+      <label>Quantity<input name="quantity" type="number" min="0" step="1" required></label>
+      <div class="row">
+        <button>Save</button><button type="button" id="editCancel" class="ghost dark">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="msg" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
